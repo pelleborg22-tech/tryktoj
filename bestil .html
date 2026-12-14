@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="da-DK" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestil – design dit eget tøj med tryk | Tryktøj</title>
+<meta name="description" content="Brug designværktøjet: upload logo (.svg, .ai eller .png) eller skriv tekst og placér det på forside, bagside og ærmer. Tryk fra 50 kr. Min. 10 stk.">
+<link rel="canonical" href="https://tryktoj.dk/bestil/">
+<link rel="alternate" hreflang="da-DK" href="https://tryktoj.dk/bestil/">
+<link rel="alternate" hreflang="x-default" href="https://tryktoj.dk/bestil/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="da_DK">
+<meta property="og:site_name" content="Tryktøj">
+<meta property="og:title" content="Bestil – design dit eget tøj med tryk | Tryktøj">
+<meta property="og:description" content="Brug designværktøjet: upload logo (.svg, .ai eller .png) eller skriv tekst og placér det på forside, bagside og ærmer. Tryk fra 50 kr. Min. 10 stk.">
+<meta property="og:url" content="https://tryktoj.dk/bestil/">
+<meta name="theme-color" content="#fbf8f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171411'/%3E%3Ctext x='29' y='45' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='36' fill='%23fbf8f3'%3Et%3C/text%3E%3Ccircle cx='46' cy='41' r='6' fill='%23ff5b14'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.remove("no-js")</script>
+</head>
+<body data-page="order">
+<a class="skip-link" href="#indhold">Spring til indhold</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Tryktøj – til forsiden">tryktøj<span class="logo__dot" aria-hidden="true"></span></a>
+    <div class="header-actions">
+      <a class="cart-btn" href="#kurv" id="cartBtn" aria-label="Gå til kurven">Kurv <span class="cart-btn__count" id="cartCount">0</span></a>
+      <button class="menu-toggle" type="button" id="menuOpen" aria-controls="menu" aria-expanded="false">
+        <span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+  <div class="menu__top">
+    <a class="logo" href="index.html" aria-label="Tryktøj – til forsiden">tryktøj<span class="logo__dot" aria-hidden="true"></span></a>
+    <button class="menu__close" type="button" id="menuClose">Luk <span class="menu__close-x" aria-hidden="true"></span></button>
+  </div>
+  <div class="menu__body">
+    <nav class="wheel" id="wheel" aria-label="Hovedmenu">
+      <ul class="wheel__list" id="wheelList">
+        <li class="wheel__item" data-index="0"><a href="index.html"><span class="num">01</span>Forside</a></li><li class="wheel__item" data-index="1"><a href="om-os.html"><span class="num">02</span>Om os</a></li><li class="wheel__item" data-index="2"><a href="galleri.html"><span class="num">03</span>Galleri</a></li><li class="wheel__item" data-index="3"><a href="bestil.html" aria-current="page"><span class="num">04</span>Bestil</a></li><li class="wheel__item" data-index="4"><a href="handelsbetingelser.html"><span class="num">05</span>Handelsbetingelser</a></li><li class="wheel__item" data-index="5"><a href="privatlivspolitik.html"><span class="num">06</span>Privatlivspolitik</a></li>
+      </ul>
+    </nav>
+    <aside class="menu__aside">
+      <h2>Kontakt</h2>
+      <p><a href="mailto:pelle@tryktoj.dk">pelle@tryktoj.dk</a></p>
+      <p class="muted">Send en uforpligtende forespørgsel – vi vender tilbage med pris og levering.</p>
+      <p><a class="btn btn--orange" href="bestil.html">Start dit design <span class="arrow" aria-hidden="true">→</span></a></p>
+      <p class="menu__hint" aria-hidden="true">Rul, træk eller brug piletasterne for at dreje hjulet</p>
+    </aside>
+  </div>
+</div>
+<main id="indhold">
+
+<div id="designerApp">
+<section class="order-hero">
+  <div class="wrap">
+    <p class="eyebrow">Bestil</p>
+    <h1>Designværktøj</h1>
+    <p class="lead">Upload dit logo eller skriv en tekst, og placér motivet på forside, bagside og ærmer. Tryk fra 50 kr. pr. placering · minimum 10 stk. · mængderabat aftales.</p>
+    <ol class="order-steps"><li>Design</li><li>Læg i kurven</li><li>Send uforpligtende forespørgsel</li><li>Modtag kvittering</li></ol>
+  </div>
+</section>
+
+<section class="wrap designer" aria-label="Designværktøj">
+  <div class="stage-card">
+    <div class="view-tabs" role="tablist" aria-label="Trykplacering" id="viewTabs"></div>
+    <div class="stage-wrap">
+      <svg id="stage" viewBox="0 0 500 560" tabindex="0" role="application" aria-label="Tegneflade. Vælg et motiv og flyt det med piletasterne. Shift for større skridt. Delete sletter."></svg>
+      <p class="stage-warning" id="stageWarning" role="status"></p>
+      <p class="stage-empty" id="stageEmpty">Tilføj et logo eller en tekst for at komme i gang</p>
+    </div>
+    <div class="el-tools" id="elTools" aria-label="Juster valgt motiv">
+      <div class="el-tools__row"><label for="ctlSize">Bredde</label><input type="range" id="ctlSize" min="1" max="40" step="0.1"><output id="outSize" for="ctlSize"></output></div>
+      <div class="el-tools__row"><label for="ctlRot">Rotation</label><input type="range" id="ctlRot" min="-180" max="180" step="1"><output id="outRot" for="ctlRot"></output></div>
+      <div class="el-tools__measure" id="measure" aria-live="polite"></div>
+      <div class="el-tools__btns">
+        <button class="tool-btn" type="button" data-act="center-h">Centrér vandret</button>
+        <button class="tool-btn" type="button" data-act="center">Centrér i trykfelt</button>
+        <button class="tool-btn" type="button" data-act="rot0">Nulstil rotation</button>
+        <button class="tool-btn" type="button" data-act="front">Læg øverst</button>
+        <button class="tool-btn" type="button" data-act="dup">Kopiér</button>
+        <button class="tool-btn tool-btn--danger" type="button" data-act="delete">Slet</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-block">
+      <h2><span class="n">1</span>Vælg produkt</h2>
+      <div class="garment-options" id="garmentOptions"><div class="garment-option"><input type="radio" name="garment" id="g-tee" value="tee" checked>
+<label for="g-tee"><svg viewBox="0 0 500 560" aria-hidden="true"><path d="M178 42 C205 80 295 80 322 42 L410 74 Q432 84 446 104 L494 178 L428 224 L398 192 L398 528 Q250 540 102 528 L102 192 L72 224 L6 178 L54 104 Q68 84 90 74 Z" fill="#ffffff" stroke="rgba(23,20,17,.32)" stroke-width="2" stroke-linejoin="round"/><path d="M166 47 C198 100 302 100 334 47" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M90 74 Q106 140 102 192" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M410 74 Q394 140 398 192" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M14 167 L80 213" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M486 167 L420 213" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M104 512 Q250 524 396 512" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/></svg>T-shirt<small>129 kr. + tryk</small></label></div><div class="garment-option"><input type="radio" name="garment" id="g-langaerm" value="langaerm">
+<label for="g-langaerm"><svg viewBox="0 0 500 560" aria-hidden="true"><path d="M180 46 C207 82 293 82 320 46 L405 70 Q440 84 452 128 L492 470 L438 480 L398 212 L398 504 L102 504 L102 212 L62 480 L8 470 L48 128 Q60 84 95 70 Z" fill="#ffffff" stroke="rgba(23,20,17,.32)" stroke-width="2" stroke-linejoin="round"/><path d="M166 47 C198 100 302 100 334 47" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M95 70 Q110 150 102 212" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M405 70 Q390 150 398 212" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M14 444 L64 454" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M486 444 L436 454" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/></svg>Langærmet T-shirt<small>199 kr. + tryk</small></label></div><div class="garment-option"><input type="radio" name="garment" id="g-hoodie" value="hoodie">
+<label for="g-hoodie"><svg viewBox="0 0 500 560" aria-hidden="true"><path d="M176 50 C150 -6 350 -6 324 50 Z" fill="#ffffff" stroke="rgba(23,20,17,.32)" stroke-width="2" stroke-linejoin="round"/><path d="M176 50 C150 -6 350 -6 324 50 Z" fill="rgba(0,0,0,.08)"/><path d="M180 46 C207 82 293 82 320 46 L405 70 Q440 84 452 128 L492 470 L438 480 L398 212 L398 504 L102 504 L102 212 L62 480 L8 470 L48 128 Q60 84 95 70 Z" fill="#ffffff" stroke="rgba(23,20,17,.32)" stroke-width="2" stroke-linejoin="round"/><path d="M190 48 C200 112 300 112 310 48" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M226 88 L222 160" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M274 88 L278 160" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M160 368 L340 368 L366 462 L134 462 Z" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M95 70 Q110 150 102 212" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M405 70 Q390 150 398 212" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M14 438 L66 448" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M486 438 L434 448" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/><path d="M102 474 L398 474" fill="none" stroke="rgba(23,20,17,.32)" stroke-width="1.6" stroke-linecap="round"/></svg>Hættetrøje<small>249 kr. + tryk</small></label></div></div>
+      <details class="other" id="andet-produkt">
+        <summary>Ønsker du tryk på et andet produkt?</summary>
+        <div class="field"><label for="productRequest">Beskriv produktet</label><input type="text" id="productRequest" maxlength="200" placeholder="Fx caps, muleposer, forklæder, softshell-jakker"></div>
+        <p class="hint">Placér motivet på det produkt, der ligner mest – så vender vi tilbage med pris og muligheder.</p>
+      </details>
+    </div>
+    <div class="panel-block">
+      <h2><span class="n">2</span>Farve</h2>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Farve"></div>
+      <p class="swatch-name" id="swatchName"></p>
+      <details class="other" id="anden-farve">
+        <summary>Ønsker du en anden farve?</summary>
+        <div class="field"><label for="colorRequest">Ønsket farve</label><input type="text" id="colorRequest" maxlength="120" placeholder="Fx lyseblå, Pantone 7621 C eller &quot;som vores logo&quot;"></div>
+        <p class="hint">Vi tjekker, om farven kan skaffes, og vender tilbage i tilbuddet.</p>
+      </details>
+    </div>
+    <div class="panel-block">
+      <h2><span class="n">3</span><span>Motiv på <span id="viewNameLower">forsiden</span></span></h2>
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>Upload logo</strong>
+        <span>.svg, .ai eller .png · maks. 15 MB · træk filen hertil</span>
+      </label>
+      <input class="sr-only" type="file" id="fileInput" accept=".svg,.ai,.png,image/svg+xml,image/png,application/postscript,application/illustrator">
+      <div class="or">eller skriv tekst</div>
+      <div class="field"><label for="textInput">Tekst</label><input type="text" id="textInput" maxlength="60" placeholder="Fx HOLD 7 eller Kaffe først."></div>
+      <div class="field-row">
+        <div class="field"><label for="fontSelect">Skrifttype</label><select id="fontSelect"></select></div>
+        <div class="field"><span class="label" id="textColorLabel">Tekstfarve</span><div class="text-colors" id="textColors" role="radiogroup" aria-labelledby="textColorLabel"></div></div>
+      </div>
+      <button class="btn btn--ghost btn--sm" type="button" id="addTextBtn">Tilføj tekst</button>
+      <ul class="layers" id="layers" aria-label="Motiver på denne placering"></ul>
+      <p class="form-error" id="motifError" role="alert"></p>
+    </div>
+    <div class="panel-block">
+      <h2><span class="n">4</span>Størrelser og antal</h2>
+      <div class="sizes" id="sizes"></div>
+    </div>
+    <div class="panel-block summary" aria-live="polite">
+      <dl id="summary"></dl>
+      <p class="note">Vejledende pris inkl. moms – tryk fra 50 kr. pr. placering. Minimum 10 stk. pr. ordre, og ved større oplag aftaler vi mængderabat. Den endelige pris står i tilbuddet.</p>
+      <button class="btn btn--orange btn--block" type="button" id="addToCart">Læg i kurven</button>
+      <p class="form-error" id="cartError" role="alert"></p>
+    </div>
+  </div>
+</section>
+
+<section class="cart-section" id="kurv" aria-labelledby="kurv-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Kurv</p><h2 id="kurv-title">Din forespørgsel</h2></div>
+      <p>Du betaler ikke nu. Vi sender skitser, originalfiler og mål til trykkeriet, og du modtager en kvittering på mail.</p>
+    </div>
+    <div class="cart-grid">
+      <div>
+        <div class="cart-empty" id="cartEmpty">Kurven er tom. Design et produkt ovenfor, og tryk på <strong>Læg i kurven</strong>.</div>
+        <ul class="cart-list" id="cartList"></ul>
+        <div class="cart-total" id="cartTotal" hidden><span>Vejledende total inkl. moms</span><span id="cartTotalValue"></span></div>
+      </div>
+      <form class="panel-block" id="inquiryForm" novalidate>
+        <h2><span class="n">5</span>Dine oplysninger</h2>
+        <div class="field"><label for="f-name">Navn *</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field-row">
+          <div class="field"><label for="f-email">E-mail *</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-phone">Telefon</label><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="f-company">Firma / forening</label><input type="text" id="f-company" name="company" autocomplete="organization"></div>
+          <div class="field"><label for="f-cvr">CVR (valgfrit)</label><input type="text" id="f-cvr" name="cvr" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label for="f-address">Leveringsadresse</label><input type="text" id="f-address" name="address" autocomplete="street-address"></div>
+        <div class="field-row">
+          <div class="field"><label for="f-zip">Postnr.</label><input type="text" id="f-zip" name="zip" autocomplete="postal-code" inputmode="numeric"></div>
+          <div class="field"><label for="f-city">By</label><input type="text" id="f-city" name="city" autocomplete="address-level2"></div>
+        </div>
+        <div class="field"><label for="f-deadline">Ønsket leveringsdato</label><input type="date" id="f-deadline" name="deadline"></div>
+        <div class="field"><label for="f-message">Besked</label><textarea id="f-message" name="message" placeholder="Fx farvekoder (Pantone), særlige ønsker eller spørgsmål"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-website">Lad dette felt være tomt</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="checkbox"><input type="checkbox" id="f-terms" required><span>Jeg har læst <a href="handelsbetingelser.html" target="_blank" rel="noopener">handelsbetingelserne</a> og ved, at tøj med personligt tryk ikke er omfattet af fortrydelsesretten. *</span></label>
+        <label class="checkbox"><input type="checkbox" id="f-privacy" required><span>Jeg accepterer, at mine oplysninger og filer behandles som beskrevet i <a href="privatlivspolitik.html" target="_blank" rel="noopener">privatlivspolitikken</a>. *</span></label>
+        <button class="btn btn--orange btn--block" type="submit" id="sendBtn" disabled>Send uforpligtende forespørgsel</button>
+        <p class="form-error" id="formError" role="alert"></p>
+        <p class="muted" style="font-size:.82rem;margin:0">Forespørgslen sendes til pelle@tryktoj.dk. Den er ikke bindende – en aftale indgås først, når du har accepteret vores tilbud.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</div>
+<section class="receipt" id="receipt" hidden aria-live="polite"></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-big" aria-hidden="true">tryktøj<span class="logo__dot"></span></div>
+    <div class="footer-grid">
+      <div>
+        <h2>Kontakt</h2>
+        <p><a href="mailto:pelle@tryktoj.dk">pelle@tryktoj.dk</a><br><span class="ph">[Telefon]</span><br><span class="ph">[Adresse, postnr. og by]</span></p>
+      </div>
+      <div>
+        <h2>Sider</h2>
+        <ul><li><a href="index.html">Forside</a></li><li><a href="om-os.html">Om os</a></li><li><a href="galleri.html">Galleri</a></li><li><a href="bestil.html">Bestil</a></li></ul>
+      </div>
+      <div>
+        <h2>Info</h2>
+        <ul><li><a href="handelsbetingelser.html">Handelsbetingelser</a></li><li><a href="privatlivspolitik.html">Privatlivspolitik</a></li></ul>
+      </div>
+      <div>
+        <h2>Pris</h2>
+        <p>Tryk fra 50 kr. pr. placering.<br>Min. 10 stk. · mængderabat aftales.<br>Alle priser er inkl. moms.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Tryktøj · CVR <span class="ph">[00000000]</span></span>
+      <span>Ingen cookies, ingen sporing.</span>
+    </div>
+  </div>
+</footer>
+<script>
+/* Tryktøj – fælles script: header, rullende menuhjul, scroll-animationer og galleri-filter */
+(() => {
+  "use strict";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    // Årstal i footer
+    document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+    /* ---------- Header: baggrund ved scroll, skjul ved scroll ned ---------- */
+    const header = document.getElementById("siteHeader");
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      header.classList.toggle("is-scrolled", y > 20);
+      header.classList.toggle("is-hidden", y > 400 && y > lastY && !document.body.classList.contains("menu-open"));
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- Scroll-animationer ---------- */
+    const revealEls = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      revealEls.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el); });
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-in"));
+    }
+
+    /* ---------- Galleri-filter ---------- */
+    const chips = document.querySelectorAll("[data-filter]");
+    chips.forEach((chip) => chip.addEventListener("click", () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+      document.querySelectorAll("#gallery .card").forEach((card) => {
+        card.hidden = !(f === "alle" || card.dataset.cat === f);
+      });
+    }));
+
+    initMenuWheel();
+  });
+
+  /* ---------- Rullende menuhjul ---------- */
+  function initMenuWheel() {
+    const menu = document.getElementById("menu");
+    const openBtn = document.getElementById("menuOpen");
+    const closeBtn = document.getElementById("menuClose");
+    const wheel = document.getElementById("wheel");
+    const list = document.getElementById("wheelList");
+    if (!menu || !wheel) return;
+    const items = [...list.querySelectorAll(".wheel__item")];
+    const links = items.map((li) => li.querySelector("a"));
+    const STEP = 24;                       // grader mellem punkter på hjulet
+    let radius = 300;
+    let pos = Math.max(0, links.findIndex((a) => a.getAttribute("aria-current") === "page"));
+    let lastFocus = null;
+
+    const layout = () => {
+      const fs = parseFloat(getComputedStyle(items[0]).fontSize) || 80;
+      // Afstand mellem punkter ≈ 1.25 × linjehøjde → radius ud fra buelængde
+      radius = (fs * 1.25) / (2 * Math.sin((STEP * Math.PI) / 360));
+      items.forEach((li, i) => {
+        if (!reduceMotion) li.style.transform = `rotateX(${-i * STEP}deg) translateZ(${radius}px)`;
+      });
+      render();
+    };
+    const render = () => {
+      if (!reduceMotion) list.style.transform = `translateZ(${-radius}px) rotateX(${pos * STEP}deg)`;
+      const active = Math.round(pos);
+      items.forEach((li, i) => {
+        const d = Math.abs(i - pos);
+        li.classList.toggle("is-active", i === active);
+        if (!reduceMotion) li.style.opacity = d > 3.2 ? "0" : String(1 - d * 0.18);
+        links[i].tabIndex = 0;
+      });
+    };
+    const clamp = (v) => Math.max(0, Math.min(items.length - 1, v));
+    const go = (i) => { pos = clamp(i); render(); };
+
+    const open = () => {
+      lastFocus = document.activeElement;
+      menu.classList.add("is-open");
+      menu.setAttribute("aria-hidden", "false");
+      openBtn.setAttribute("aria-expanded", "true");
+      document.body.classList.add("menu-open");
+      document.body.style.overflow = "hidden";
+      layout();
+      setTimeout(() => links[Math.round(pos)].focus({ preventScroll: true }), 50);
+    };
+    const close = () => {
+      menu.classList.remove("is-open");
+      menu.setAttribute("aria-hidden", "true");
+      openBtn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("menu-open");
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    };
+    openBtn.addEventListener("click", open);
+    closeBtn.addEventListener("click", close);
+    window.addEventListener("resize", () => menu.classList.contains("is-open") && layout());
+
+    // Musehjul / touchpad
+    let acc = 0, wheelTimer;
+    wheel.addEventListener("wheel", (e) => {
+      if (reduceMotion) return;
+      e.preventDefault();
+      acc += e.deltaY;
+      if (Math.abs(acc) > 45) { go(Math.round(pos) + Math.sign(acc)); acc = 0; }
+      clearTimeout(wheelTimer); wheelTimer = setTimeout(() => (acc = 0), 160);
+    }, { passive: false });
+
+    // Træk med mus/finger
+    let dragStart = null, moved = false;
+    wheel.addEventListener("pointerdown", (e) => {
+      if (reduceMotion) return;
+      dragStart = { y: e.clientY, pos }; moved = false;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragStart) return;
+      const dy = e.clientY - dragStart.y;
+      if (Math.abs(dy) > 6 && !moved) { moved = true; wheel.classList.add("is-dragging"); try { wheel.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (moved) { pos = clamp(dragStart.pos - dy / 70); render(); }
+    });
+    window.addEventListener("pointerup", () => {
+      if (!dragStart) return;
+      wheel.classList.remove("is-dragging");
+      if (moved) go(Math.round(pos));
+      dragStart = null;
+    });
+    // Et træk må ikke udløse et klik på linket
+    wheel.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+    // Hover / fokus drejer hjulet til punktet
+    links.forEach((a, i) => {
+      a.addEventListener("focus", () => go(i));
+      a.addEventListener("mouseenter", () => { if (!dragStart) go(i); });
+    });
+
+    // Tastatur
+    menu.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); close(); return; }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        go(Math.round(pos) + (e.key === "ArrowDown" ? 1 : -1));
+        links[Math.round(pos)].focus({ preventScroll: true });
+      }
+      if (e.key === "Tab") { // fokusfælde
+        const f = [...menu.querySelectorAll("a, button")].filter((el) => el.offsetParent !== null);
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+})();
+
+</script>
+<script>
+/* Produktdata og tøjsilhuetter (viewBox 500x560). Ret priser, farver og trykfelter her. ppc = pixels pr. cm. */
+window.TRYK_DATA = {
+ "garments": {
+  "tee": {
+   "label": "T-shirt",
+   "price": 129,
+   "desc": "Klassisk rundhals i blød bomuld",
+   "views": {
+    "front": {
+     "under": [],
+     "body": "M178 42 C205 80 295 80 322 42 L410 74 Q432 84 446 104 L494 178 L428 224 L398 192 L398 528 Q250 540 102 528 L102 192 L72 224 L6 178 L54 104 Q68 84 90 74 Z",
+     "details": [
+      "M166 47 C198 100 302 100 334 47",
+      "M90 74 Q106 140 102 192",
+      "M410 74 Q394 140 398 192",
+      "M14 167 L80 213",
+      "M486 167 L420 213",
+      "M104 512 Q250 524 396 512"
+     ],
+     "area": {
+      "x": 167.5,
+      "y": 112,
+      "wCm": 30,
+      "hCm": 40,
+      "ppc": 5.5
+     },
+     "refY": 70,
+     "refLabel": "halsudskæringen"
+    },
+    "back": {
+     "under": [],
+     "body": "M178 42 C212 60 288 60 322 42 L410 74 Q432 84 446 104 L494 178 L428 224 L398 192 L398 528 Q250 540 102 528 L102 192 L72 224 L6 178 L54 104 Q68 84 90 74 Z",
+     "details": [
+      "M168 46 C210 72 290 72 332 46",
+      "M90 74 Q106 140 102 192",
+      "M410 74 Q394 140 398 192",
+      "M14 167 L80 213",
+      "M486 167 L420 213",
+      "M104 512 Q250 524 396 512"
+     ],
+     "area": {
+      "x": 167.5,
+      "y": 92,
+      "wCm": 30,
+      "hCm": 40,
+      "ppc": 5.5
+     },
+     "refY": 54,
+     "refLabel": "halskanten"
+    },
+    "sleeveL": {
+     "under": [],
+     "body": "M80 150 Q250 44 420 150 L392 414 Q250 432 108 414 Z",
+     "details": [
+      "M112 384 Q250 402 388 384"
+     ],
+     "area": {
+      "x": 187.0,
+      "y": 178,
+      "wCm": 9,
+      "hCm": 9,
+      "ppc": 14
+     },
+     "refY": 96,
+     "refLabel": "skuldersømmen"
+    },
+    "sleeveR": {
+     "under": [],
+     "body": "M80 150 Q250 44 420 150 L392 414 Q250 432 108 414 Z",
+     "details": [
+      "M112 384 Q250 402 388 384"
+     ],
+     "area": {
+      "x": 187.0,
+      "y": 178,
+      "wCm": 9,
+      "hCm": 9,
+      "ppc": 14
+     },
+     "refY": 96,
+     "refLabel": "skuldersømmen"
+    }
+   }
+  },
+  "langaerm": {
+   "label": "Langærmet T-shirt",
+   "price": 199,
+   "desc": "Rundhals og lange ærmer – god til både hverdag og events",
+   "views": {
+    "front": {
+     "under": [],
+     "body": "M180 46 C207 82 293 82 320 46 L405 70 Q440 84 452 128 L492 470 L438 480 L398 212 L398 504 L102 504 L102 212 L62 480 L8 470 L48 128 Q60 84 95 70 Z",
+     "details": [
+      "M166 47 C198 100 302 100 334 47",
+      "M95 70 Q110 150 102 212",
+      "M405 70 Q390 150 398 212",
+      "M14 444 L64 454",
+      "M486 444 L436 454"
+     ],
+     "area": {
+      "x": 167.5,
+      "y": 116,
+      "wCm": 30,
+      "hCm": 40,
+      "ppc": 5.5
+     },
+     "refY": 74,
+     "refLabel": "halsudskæringen"
+    },
+    "back": {
+     "under": [],
+     "body": "M180 46 C212 62 288 62 320 46 L405 70 Q440 84 452 128 L492 470 L438 480 L398 212 L398 504 L102 504 L102 212 L62 480 L8 470 L48 128 Q60 84 95 70 Z",
+     "details": [
+      "M168 46 C210 72 290 72 332 46",
+      "M95 70 Q110 150 102 212",
+      "M405 70 Q390 150 398 212",
+      "M14 444 L64 454",
+      "M486 444 L436 454"
+     ],
+     "area": {
+      "x": 167.5,
+      "y": 96,
+      "wCm": 30,
+      "hCm": 40,
+      "ppc": 5.5
+     },
+     "refY": 58,
+     "refLabel": "halskanten"
+    },
+    "sleeveL": {
+     "under": [],
+     "body": "M108 66 Q250 6 392 66 L346 526 L154 526 Z",
+     "details": [
+      "M158 488 L342 488"
+     ],
+     "area": {
+      "x": 196.0,
+      "y": 104,
+      "wCm": 9,
+      "hCm": 30,
+      "ppc": 12
+     },
+     "refY": 40,
+     "refLabel": "skuldersømmen"
+    },
+    "sleeveR": {
+     "under": [],
+     "body": "M108 66 Q250 6 392 66 L346 526 L154 526 Z",
+     "details": [
+      "M158 488 L342 488"
+     ],
+     "area": {
+      "x": 196.0,
+      "y": 104,
+      "wCm": 9,
+      "hCm": 30,
+      "ppc": 12
+     },
+     "refY": 40,
+     "refLabel": "skuldersømmen"
+    }
+   }
+  },
+  "hoodie": {
+   "label": "Hættetrøje",
+   "price": 249,
+   "desc": "Hætte med snøre og kængurulomme",
+   "views": {
+    "front": {
+     "under": [
+      "M176 50 C150 -6 350 -6 324 50 Z"
+     ],
+     "body": "M180 46 C207 82 293 82 320 46 L405 70 Q440 84 452 128 L492 470 L438 480 L398 212 L398 504 L102 504 L102 212 L62 480 L8 470 L48 128 Q60 84 95 70 Z",
+     "details": [
+      "M190 48 C200 112 300 112 310 48",
+      "M226 88 L222 160",
+      "M274 88 L278 160",
+      "M160 368 L340 368 L366 462 L134 462 Z",
+      "M95 70 Q110 150 102 212",
+      "M405 70 Q390 150 398 212",
+      "M14 438 L66 448",
+      "M486 438 L434 448",
+      "M102 474 L398 474"
+     ],
+     "area": {
+      "x": 173.0,
+      "y": 150,
+      "wCm": 28,
+      "hCm": 34,
+      "ppc": 5.5
+     },
+     "refY": 100,
+     "refLabel": "hættens nederste kant"
+    },
+    "back": {
+     "under": [],
+     "body": "M180 46 C212 62 288 62 320 46 L405 70 Q440 84 452 128 L492 470 L438 480 L398 212 L398 504 L102 504 L102 212 L62 480 L8 470 L48 128 Q60 84 95 70 Z",
+     "over": [
+      "M172 52 C150 -8 350 -8 328 52 C322 118 178 118 172 52 Z"
+     ],
+     "details": [
+      "M250 6 L250 112",
+      "M95 70 Q110 150 102 212",
+      "M405 70 Q390 150 398 212",
+      "M14 438 L66 448",
+      "M486 438 L434 448",
+      "M102 474 L398 474"
+     ],
+     "area": {
+      "x": 167.5,
+      "y": 130,
+      "wCm": 30,
+      "hCm": 40,
+      "ppc": 5.5
+     },
+     "refY": 110,
+     "refLabel": "hættens nederste kant"
+    },
+    "sleeveL": {
+     "under": [],
+     "body": "M108 66 Q250 6 392 66 L346 526 L154 526 Z",
+     "details": [
+      "M158 488 L342 488"
+     ],
+     "area": {
+      "x": 196.0,
+      "y": 104,
+      "wCm": 9,
+      "hCm": 30,
+      "ppc": 12
+     },
+     "refY": 40,
+     "refLabel": "skuldersømmen"
+    },
+    "sleeveR": {
+     "under": [],
+     "body": "M108 66 Q250 6 392 66 L346 526 L154 526 Z",
+     "details": [
+      "M158 488 L342 488"
+     ],
+     "area": {
+      "x": 196.0,
+      "y": 104,
+      "wCm": 9,
+      "hCm": 30,
+      "ppc": 12
+     },
+     "refY": 40,
+     "refLabel": "skuldersømmen"
+    }
+   }
+  }
+ },
+ "colors": [
+  {
+   "id": "hvid",
+   "label": "Hvid",
+   "hex": "#ffffff"
+  },
+  {
+   "id": "sort",
+   "label": "Sort",
+   "hex": "#1c1b1a"
+  },
+  {
+   "id": "graameleret",
+   "label": "Gråmeleret",
+   "hex": "#b8b6b2"
+  },
+  {
+   "id": "navy",
+   "label": "Navy",
+   "hex": "#1f2a44"
+  },
+  {
+   "id": "sand",
+   "label": "Sand",
+   "hex": "#d8c6a5"
+  },
+  {
+   "id": "flaskegroen",
+   "label": "Flaskegrøn",
+   "hex": "#24432f"
+  },
+  {
+   "id": "bordeaux",
+   "label": "Bordeaux",
+   "hex": "#5e1b26"
+  },
+  {
+   "id": "orange",
+   "label": "Orange",
+   "hex": "#ff5b14"
+  }
+ ],
+ "pricePerPlacement": 50
+};
+
+</script>
+<script>
+/* ==========================================================================
+   Tryktøj – designværktøj, kurv og forespørgsel (Bestil-siden)
+   - Upload .svg eller .ai, eller skriv tekst
+   - Flyt (træk), skalér (hjørnehåndtag/slider) og rotér (håndtag/slider)
+   - Forside, bagside, venstre og højre ærme · 50 kr. pr. trykplacering
+   - Kurv → uforpligtende forespørgsel til /api/forespoergsel (Cloudflare Pages Function)
+   ========================================================================== */
+(() => {
+  "use strict";
+  const DATA = window.TRYK_DATA;
+  const PRICE_PER_PLACEMENT = DATA.pricePerPlacement;     // 50 kr.
+  const MAX_FILE_MB = 15;
+  const MAX_TOTAL_MB = 25;                                 // samlet upload pr. forespørgsel
+  const MIN_ORDER = 10;                                    // minimumsbestilling (stk. pr. ordre)
+  const MIN_DPI = 150;                                     // advarsel ved lavere opløsning for PNG
+  const ENDPOINT = "/api/forespoergsel";
+  const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+  const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const SVGNS = "http://www.w3.org/2000/svg";
+
+  const VIEWS = [
+    { key: "front", label: "Forside", lower: "forsiden" },
+    { key: "back", label: "Bagside", lower: "bagsiden" },
+    { key: "sleeveL", label: "Venstre ærme", lower: "venstre ærme" },
+    { key: "sleeveR", label: "Højre ærme", lower: "højre ærme" },
+  ];
+  const SIZES = ["XS", "S", "M", "L", "XL", "XXL"];
+  const FONTS = [
+    { id: "Archivo Black", label: "Archivo Black – fed" },
+    { id: "Bricolage Grotesque Variable", label: "Bricolage – moderne" },
+    { id: "DM Serif Display", label: "DM Serif – klassisk" },
+    { id: "Permanent Marker", label: "Permanent Marker – håndskrift" },
+    { id: "Inter Variable", label: "Inter – enkel" },
+  ];
+  const TEXT_COLORS = [
+    { hex: "#171411", label: "Sort" }, { hex: "#ffffff", label: "Hvid" }, { hex: "#ff5b14", label: "Orange" },
+    { hex: "#1f2a44", label: "Navy" }, { hex: "#c8102e", label: "Rød" }, { hex: "#d4a017", label: "Guld" },
+  ];
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const fmtKr = (n) => n.toLocaleString("da-DK", { maximumFractionDigits: 0 }) + " kr.";
+  const fmtCm = (n) => n.toLocaleString("da-DK", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const uid = () => Math.random().toString(36).slice(2, 10);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ------------------------------------------------------------ tilstand */
+  const params = new URLSearchParams(location.search);
+  const state = {
+    garment: DATA.garments[params.get("produkt")] ? params.get("produkt") : "tee",
+    color: "hvid",
+    view: "front",
+    elements: { front: [], back: [], sleeveL: [], sleeveR: [] },
+    selectedId: null,
+    qty: { XS: 0, S: 0, M: 10, L: 0, XL: 0, XXL: 0 },
+    textColor: "#171411",
+    font: FONTS[0].id,
+  };
+  const files = new Map();     // fileId -> File (originalfiler)
+  const cart = [];
+  let submitted = false;
+
+  /* ------------------------------------------------------------ DOM */
+  const stage = $("#stage");
+  const tabs = $("#viewTabs");
+  const elTools = $("#elTools");
+  const ctlSize = $("#ctlSize"), ctlRot = $("#ctlRot");
+  const outSize = $("#outSize"), outRot = $("#outRot");
+  const measureEl = $("#measure");
+  const layersEl = $("#layers");
+  const textInput = $("#textInput");
+  const fontSelect = $("#fontSelect");
+  const toastEl = $("#toast");
+
+  const measureCtx = document.createElement("canvas").getContext("2d");
+
+  /* ------------------------------------------------------------ hjælpere */
+  const G = () => DATA.garments[state.garment];
+  const V = (vk = state.view) => G().views[vk];
+  const colorObj = () => DATA.colors.find((c) => c.id === state.color);
+  const els = (vk = state.view) => state.elements[vk];
+  const selected = () => els().find((e) => e.id === state.selectedId) || null;
+  const isDark = (hex) => {
+    const h = hex.replace("#", ""); const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b < 140;
+  };
+  function toast(msg) {
+    toastEl.textContent = msg; toastEl.classList.add("is-on");
+    clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("is-on"), 3200);
+  }
+
+  function size(el) {
+    if (el.type === "image") return { w: el.w, h: el.w / el.aspect };
+    measureCtx.font = `${el.fs}px "${el.font}"`;
+    const w = Math.max(measureCtx.measureText(el.text).width, el.fs * 0.5);
+    return { w, h: el.fs * 1.1 };
+  }
+  function corners(el) {
+    const { w, h } = size(el); const a = (el.rot * Math.PI) / 180; const c = Math.cos(a), s = Math.sin(a);
+    return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y]) => [el.x + x * c - y * s, el.y + x * s + y * c]);
+  }
+  function isOutside(el, vk = state.view) {
+    const ar = V(vk).area; const w = ar.wCm * ar.ppc, h = ar.hCm * ar.ppc; const tol = 0.5;
+    return corners(el).some(([x, y]) => x < ar.x - tol || x > ar.x + w + tol || y < ar.y - tol || y > ar.y + h + tol);
+  }
+  function measures(el, vk = state.view) {
+    const v = V(vk), ar = v.area, ppc = ar.ppc;
+    const { w, h } = size(el);
+    const cs = corners(el); const top = Math.min(...cs.map((p) => p[1]));
+    const cx = ar.x + (ar.wCm * ppc) / 2;
+    const offX = (el.x - cx) / ppc;
+    const dpi = el.pxW ? Math.round(el.pxW / (w / ppc / 2.54)) : null;
+    return {
+      dpi,
+      wCm: w / ppc, hCm: h / ppc, rot: Math.round(el.rot),
+      fromTopCm: (top - ar.y) / ppc,
+      fromRefCm: (top - v.refY) / ppc, refLabel: v.refLabel,
+      offCenterCm: offX,
+    };
+  }
+  function measureText(m) {
+    const side = Math.abs(m.offCenterCm) < 0.3 ? "centreret vandret" : `${fmtCm(Math.abs(m.offCenterCm))} cm ${m.offCenterCm < 0 ? "til venstre" : "til højre"} for midten`;
+    const low = m.dpi && m.dpi < MIN_DPI ? ` · ⚠ lav opløsning (ca. ${m.dpi} dpi) – trykket kan blive uskarpt` : "";
+    return `Ca. ${fmtCm(m.wCm)} × ${fmtCm(m.hCm)} cm · ${side} · overkant ca. ${fmtCm(Math.max(0, m.fromRefCm))} cm under ${m.refLabel}${m.rot ? ` · roteret ${m.rot}°` : ""}${low}`;
+  }
+
+  /* ------------------------------------------------------------ opbyg UI */
+  function buildTabs() {
+    tabs.innerHTML = VIEWS.map((v) => `<button class="view-tab" type="button" role="tab" id="tab-${v.key}" data-view="${v.key}" aria-controls="stage">${v.label}<span class="dot" aria-hidden="true"></span></button>`).join("");
+    tabs.addEventListener("click", (e) => { const b = e.target.closest("[data-view]"); if (b) setView(b.dataset.view); });
+    tabs.addEventListener("keydown", (e) => {
+      if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+      const i = VIEWS.findIndex((v) => v.key === state.view);
+      const n = VIEWS[(i + (e.key === "ArrowRight" ? 1 : VIEWS.length - 1)) % VIEWS.length];
+      setView(n.key); $(`#tab-${n.key}`).focus();
+    });
+  }
+  function buildSwatches() {
+    const wrap = $("#swatches");
+    wrap.innerHTML = DATA.colors.map((c) => `<button class="swatch" type="button" role="radio" data-color="${c.id}" style="background:${c.hex}" aria-label="${c.label}" title="${c.label}"></button>`).join("");
+    wrap.addEventListener("click", (e) => { const b = e.target.closest("[data-color]"); if (b) { state.color = b.dataset.color; render(); } });
+  }
+  function buildTextControls() {
+    fontSelect.innerHTML = FONTS.map((f) => `<option value="${f.id}" style="font-family:'${f.id}'">${f.label}</option>`).join("");
+    const tc = $("#textColors");
+    tc.innerHTML = TEXT_COLORS.map((c) => `<button class="swatch" type="button" role="radio" data-tc="${c.hex}" style="background:${c.hex}" aria-label="${c.label}" title="${c.label}"></button>`).join("") +
+      `<input type="color" id="tcCustom" value="#171411" aria-label="Vælg egen farve" title="Egen farve">`;
+    tc.addEventListener("click", (e) => { const b = e.target.closest("[data-tc]"); if (b) setTextColor(b.dataset.tc); });
+    $("#tcCustom").addEventListener("input", (e) => setTextColor(e.target.value));
+    fontSelect.addEventListener("change", () => { state.font = fontSelect.value; const s = selected(); if (s && s.type === "text") { s.font = state.font; loadFont(s.font).then(render); } });
+    textInput.addEventListener("input", () => { const s = selected(); if (s && s.type === "text") { s.text = textInput.value || " "; render(); } });
+    textInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addText(); } });
+    $("#addTextBtn").addEventListener("click", addText);
+  }
+  function setTextColor(hex) {
+    state.textColor = hex;
+    const s = selected(); if (s && s.type === "text") s.color = hex;
+    render();
+  }
+  function buildSizes() {
+    $("#sizes").innerHTML = SIZES.map((s) => `<label>${s}<input type="number" min="0" max="999" inputmode="numeric" data-size="${s}" value="${state.qty[s]}" aria-label="Antal i størrelse ${s}"></label>`).join("");
+    $("#sizes").addEventListener("input", (e) => {
+      const i = e.target.closest("[data-size]"); if (!i) return;
+      state.qty[i.dataset.size] = Math.max(0, Math.min(999, parseInt(i.value, 10) || 0));
+      renderSummary();
+    });
+  }
+
+  /* ------------------------------------------------------------ fonte */
+  const fontCache = new Map();
+  function loadFont(f) {
+    if (!document.fonts) return Promise.resolve();
+    if (!fontCache.has(f)) fontCache.set(f, document.fonts.load(`40px "${f}"`).catch(() => {}));
+    return fontCache.get(f);
+  }
+
+  /* ------------------------------------------------------------ tegning */
+  function garmentMarkup(gk, vk, fill) {
+    const v = DATA.garments[gk].views[vk];
+    const stroke = isDark(fill) ? "rgba(255,255,255,.28)" : "rgba(23,20,17,.32)";
+    let out = "";
+    (v.under || []).forEach((d) => { out += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><path d="${d}" fill="rgba(0,0,0,.08)"/>`; });
+    out += `<path d="${v.body}" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>`;
+    (v.over || []).forEach((d) => { out += `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><path d="${d}" fill="rgba(0,0,0,.06)"/>`; });
+    (v.details || []).forEach((d) => { out += `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="1.6" stroke-linecap="round"/>`; });
+    return out;
+  }
+
+  function elMarkup(el) {
+    const { w, h } = size(el);
+    const t = `translate(${el.x} ${el.y}) rotate(${el.rot})`;
+    const inner = el.type === "image"
+      ? `<image href="${el.src}" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`
+      : `<text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="'${esc(el.font)}'" font-size="${el.fs}" fill="${el.color}">${esc(el.text)}</text>`;
+    return `<g class="el" data-id="${el.id}" transform="${t}"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="transparent"/>${inner}</g>`;
+  }
+
+  function renderStage() {
+    const v = V(), ar = v.area, col = colorObj();
+    const aw = ar.wCm * ar.ppc, ah = ar.hCm * ar.ppc;
+    let svg = `<g>${garmentMarkup(state.garment, state.view, col.hex)}</g>`;
+    svg += `<rect class="print-area" x="${ar.x}" y="${ar.y}" width="${aw}" height="${ah}" rx="2"/>`;
+    svg += `<text class="print-area-label" x="${ar.x + 4}" y="${ar.y + ah + 13}">Trykfelt ${ar.wCm} × ${ar.hCm} cm</text>`;
+    svg += `<line class="guide" id="guideV" x1="${ar.x + aw / 2}" y1="${ar.y}" x2="${ar.x + aw / 2}" y2="${ar.y + ah}" visibility="hidden"/>`;
+    svg += `<g id="elLayer">${els().map(elMarkup).join("")}</g>`;
+    const s = selected();
+    if (s) {
+      const { w, h } = size(s); const pad = 4;
+      const k = 500 / (stage.getBoundingClientRect().width || 500); // hold håndtag i en fast skærmstørrelse
+      const hr = 7 * k;
+      svg += `<g transform="translate(${s.x} ${s.y}) rotate(${s.rot})">
+        <rect class="sel-box${isOutside(s) ? " is-out" : ""}" x="${-w / 2 - pad}" y="${-h / 2 - pad}" width="${w + pad * 2}" height="${h + pad * 2}"/>
+        <line class="handle-line" x1="0" y1="${-h / 2 - pad}" x2="0" y2="${-h / 2 - pad - 24 * k}"/>
+        <circle class="handle handle--rot" data-handle="rot" cx="0" cy="${-h / 2 - pad - 24 * k}" r="${hr}"/>
+        <rect class="handle" data-handle="scale" x="${w / 2 + pad - hr}" y="${h / 2 + pad - hr}" width="${hr * 2}" height="${hr * 2}" rx="${hr * 0.3}"/>
+      </g>`;
+    }
+    stage.innerHTML = svg;
+    const warn = $("#stageWarning");
+    const out = els().some((e) => isOutside(e));
+    warn.textContent = out ? "Et motiv går uden for trykfeltet. Flyt eller formindsk det – ellers kan det ikke trykkes." : "";
+    warn.classList.toggle("is-on", out);
+    $("#stageEmpty").hidden = els().length > 0;
+  }
+
+  function renderTools() {
+    const s = selected();
+    elTools.classList.toggle("is-on", !!s);
+    if (!s) return;
+    const ar = V().area; const m = measures(s);
+    ctlSize.max = (ar.wCm * 1.5).toFixed(1);
+    ctlSize.min = 1;
+    ctlSize.value = m.wCm.toFixed(1);
+    outSize.textContent = `${fmtCm(m.wCm)} cm`;
+    ctlRot.value = Math.round(((s.rot + 540) % 360) - 180);
+    outRot.textContent = `${Math.round(((s.rot + 540) % 360) - 180)}°`;
+    measureEl.textContent = measureText(m);
+  }
+
+  function renderLayers() {
+    layersEl.innerHTML = els().map((e) => `<li data-id="${e.id}" class="${e.id === state.selectedId ? "is-sel" : ""}" tabindex="0" role="button" aria-pressed="${e.id === state.selectedId}">
+      <span aria-hidden="true">${e.type === "image" ? "🖼" : "T"}</span><span class="t">${esc(e.type === "image" ? e.name : e.text)}</span>${e.preview === false ? '<span class="muted" style="font-size:.75rem">uden forhåndsvisning</span>' : ""}</li>`).join("");
+  }
+
+  function placementsCount() { return VIEWS.filter((v) => state.elements[v.key].length).length; }
+  function totalQty() { return SIZES.reduce((a, s) => a + state.qty[s], 0); }
+
+  function renderSummary() {
+    const g = G(), n = placementsCount(), q = totalQty();
+    const unit = g.price + n * PRICE_PER_PLACEMENT;
+    const rows = [[`${g.label} (${colorObj().label})`, fmtKr(g.price)]];
+    VIEWS.forEach((v) => { if (state.elements[v.key].length) rows.push([`Tryk: ${v.label}`, fmtKr(PRICE_PER_PLACEMENT)]); });
+    rows.push(["Pris pr. stk.", fmtKr(unit)], ["Antal", `${q} stk.`]);
+    const inCart = cart.reduce((a, i) => a + i.totalQty, 0);
+    const missing = MIN_ORDER - inCart - q;
+    $("#summary").innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("") + `<dt class="total">I alt</dt><dd class="total">${fmtKr(unit * q)}</dd>` +
+      (missing > 0 ? `<dt class="min-note" style="grid-column:1/-1">Minimumsbestilling er ${MIN_ORDER} stk. pr. ordre – du mangler ${missing} stk.</dt>` : "");
+  }
+
+  function render() {
+    // faner
+    VIEWS.forEach((v) => {
+      const t = $(`#tab-${v.key}`); const n = state.elements[v.key].length;
+      t.setAttribute("aria-selected", String(v.key === state.view));
+      t.tabIndex = v.key === state.view ? 0 : -1;
+      t.classList.toggle("has-print", n > 0);
+      t.querySelector(".dot").textContent = n;
+    });
+    $("#viewNameLower").textContent = VIEWS.find((v) => v.key === state.view).lower;
+    document.querySelectorAll("#swatches [data-color]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.color === state.color)));
+    $("#swatchName").textContent = colorObj().label;
+    document.querySelectorAll("#textColors [data-tc]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.tc.toLowerCase() === state.textColor.toLowerCase())));
+    $("#addTextBtn").textContent = selected()?.type === "text" ? "Tilføj som ny tekst" : "Tilføj tekst";
+    renderStage(); renderTools(); renderLayers(); renderSummary();
+  }
+
+  function setView(vk) { state.view = vk; state.selectedId = null; render(); }
+  function select(id) {
+    state.selectedId = id;
+    const s = selected();
+    if (s && s.type === "text") {
+      textInput.value = s.text; fontSelect.value = s.font; state.font = s.font; state.textColor = s.color;
+    }
+    render();
+  }
+
+  /* ------------------------------------------------------------ tilføj motiver */
+  function defaultPos() { const ar = V().area; return { x: ar.x + (ar.wCm * ar.ppc) / 2, y: ar.y + (ar.hCm * ar.ppc) * 0.35 }; }
+
+  async function addText() {
+    const text = textInput.value.trim();
+    if (!text) { $("#motifError").textContent = "Skriv en tekst først."; textInput.focus(); return; }
+    $("#motifError").textContent = "";
+    await loadFont(state.font);
+    const ar = V().area; const p = defaultPos();
+    const el = { id: uid(), type: "text", text, font: state.font, color: state.textColor, fs: 40, x: p.x, y: p.y, rot: 0 };
+    // Tilpas så teksten fylder max ~80 % af trykfeltets bredde
+    const maxW = ar.wCm * ar.ppc * 0.8; const w = size(el).w; if (w > maxW) el.fs = Math.max(6, (el.fs * maxW) / w);
+    els().push(el); select(el.id);
+    toast(`Tekst tilføjet på ${VIEWS.find((v) => v.key === state.view).lower}`);
+  }
+
+  function sanitizeSvg(text) {
+    const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+    const root = doc.documentElement;
+    if (!root || root.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) throw new Error("Filen kunne ikke læses som SVG.");
+    root.querySelectorAll("script, foreignObject, iframe, object, embed").forEach((n) => n.remove());
+    root.querySelectorAll("*").forEach((n) => {
+      [...n.attributes].forEach((a) => {
+        if (/^on/i.test(a.name)) n.removeAttribute(a.name);
+        if (/href$/i.test(a.name) && /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name);
+      });
+    });
+    let w = parseFloat(root.getAttribute("width")), h = parseFloat(root.getAttribute("height"));
+    const vb = (root.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+    if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
+      if (!(w > 0 && h > 0) || /%/.test(root.getAttribute("width") || "")) { w = vb[2]; h = vb[3]; }
+    }
+    if (!(w > 0 && h > 0)) { w = 300; h = 300; }
+    if (!root.getAttribute("viewBox")) root.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    // Faste pixelmål gør, at billedet tegnes korrekt på canvas i alle browsere
+    const scale = 1000 / Math.max(w, h);
+    root.setAttribute("width", Math.round(w * scale)); root.setAttribute("height", Math.round(h * scale));
+    const xml = new XMLSerializer().serializeToString(root);
+    const src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(xml)));
+    return { src, aspect: w / h };
+  }
+
+  function readPng(file) {
+    return new Promise((res, rej) => {
+      const r = new FileReader();
+      r.onload = () => { const i = new Image(); i.onload = () => res({ src: r.result, aspect: i.naturalWidth / i.naturalHeight, pxW: i.naturalWidth }); i.onerror = () => rej(new Error("PNG-filen kunne ikke læses.")); i.src = r.result; };
+      r.onerror = () => rej(new Error("PNG-filen kunne ikke læses."));
+      r.readAsDataURL(file);
+    });
+  }
+  function loadScript(src) {
+    return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  async function renderAi(file) {
+    // .ai-filer gemt med "PDF-kompatibilitet" (standard i Illustrator) kan vises med pdf.js
+    if (!window.pdfjsLib) { await loadScript(PDFJS); window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER; }
+    const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+    const page = await pdf.getPage(1);
+    const vp0 = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: Math.min(4, 1400 / Math.max(vp0.width, vp0.height)) });
+    const c = document.createElement("canvas"); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp, background: "rgba(0,0,0,0)" }).promise;
+    return trimCanvas(c);
+  }
+  function trimCanvas(c) {
+    const ctx = c.getContext("2d"); const { width: w, height: h } = c; const d = ctx.getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const visible = d[i + 3] > 8 && !(d[i] > 250 && d[i + 1] > 250 && d[i + 2] > 250 && d[i + 3] > 250);
+      if (visible) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    }
+    if (x1 < 0) throw new Error("Tom tegneflade");
+    const o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+    o.getContext("2d").drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+    return { src: o.toDataURL("image/png"), aspect: o.width / o.height };
+  }
+  function aiPlaceholder(name) {
+    const c = document.createElement("canvas"); c.width = 600; c.height = 300; const x = c.getContext("2d");
+    x.fillStyle = "#fff7f2"; x.fillRect(0, 0, 600, 300);
+    x.setLineDash([14, 10]); x.lineWidth = 6; x.strokeStyle = "#ff5b14"; x.strokeRect(6, 6, 588, 288);
+    x.fillStyle = "#171411"; x.textAlign = "center"; x.font = "700 46px 'Inter Variable', sans-serif"; x.fillText("AI-fil", 300, 120);
+    x.font = "500 24px 'Inter Variable', sans-serif"; x.fillText(name.length > 38 ? name.slice(0, 35) + "…" : name, 300, 170);
+    x.fillStyle = "#6f675f"; x.font = "500 20px 'Inter Variable', sans-serif"; x.fillText("Placering vises – originalen sendes med", 300, 225);
+    return { src: c.toDataURL("image/png"), aspect: 2 };
+  }
+
+  async function handleFile(file) {
+    const err = $("#motifError"); err.textContent = "";
+    if (!file) return;
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    if (!["svg", "ai", "png"].includes(ext)) { err.textContent = "Upload venligst en .svg-, .ai- eller .png-fil."; return; }
+    if (file.size > MAX_FILE_MB * 1024 * 1024) { err.textContent = `Filen er for stor (maks. ${MAX_FILE_MB} MB).`; return; }
+    const dz = $("#dropzone strong"); const prev = dz.textContent; dz.textContent = "Indlæser …";
+    let img, preview = true;
+    try {
+      if (ext === "svg") img = sanitizeSvg(await file.text());
+      else if (ext === "png") img = await readPng(file);
+      else {
+        try { img = await renderAi(file); }
+        catch (e) { console.warn("AI-forhåndsvisning fejlede", e); img = aiPlaceholder(file.name); preview = false; }
+      }
+    } catch (e) {
+      err.textContent = e.message || "Filen kunne ikke læses."; dz.textContent = prev; return;
+    }
+    dz.textContent = prev;
+    const fileId = uid(); files.set(fileId, file);
+    const ar = V().area; const p = defaultPos();
+    let w = ar.wCm * ar.ppc * 0.6; const h = w / img.aspect; const maxH = ar.hCm * ar.ppc * 0.6;
+    if (h > maxH) w = maxH * img.aspect;
+    const el = { id: uid(), type: "image", name: file.name, fileId, src: img.src, aspect: img.aspect, pxW: img.pxW || null, w, x: p.x, y: p.y, rot: 0, preview };
+    els().push(el); select(el.id);
+    toast(preview ? `${file.name} er placeret på ${VIEWS.find((v) => v.key === state.view).lower}` : "AI-filen kunne ikke vises, men placeringen og originalfilen sendes med.");
+  }
+
+  /* ------------------------------------------------------------ interaktion på tegnefladen */
+  function svgPoint(evt) {
+    const p = stage.createSVGPoint(); p.x = evt.clientX; p.y = evt.clientY;
+    return p.matrixTransform(stage.getScreenCTM().inverse());
+  }
+  let drag = null;
+  stage.addEventListener("pointerdown", (e) => {
+    const handle = e.target.closest("[data-handle]");
+    const g = e.target.closest(".el");
+    const p = svgPoint(e);
+    if (handle && selected()) {
+      const s = selected();
+      drag = { mode: handle.dataset.handle, el: s, start: p, startW: s.type === "image" ? s.w : s.fs, startRot: s.rot,
+        startDist: Math.hypot(p.x - s.x, p.y - s.y) || 1, startAng: Math.atan2(p.y - s.y, p.x - s.x) };
+    } else if (g) {
+      if (state.selectedId !== g.dataset.id) select(g.dataset.id);
+      const s = selected();
+      drag = { mode: "move", el: s, start: p, ox: s.x, oy: s.y };
+    } else {
+      if (state.selectedId) select(null);
+      return;
+    }
+    e.preventDefault();
+    stage.setPointerCapture(e.pointerId);
+    stage.focus({ preventScroll: true });
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const p = svgPoint(e); const s = drag.el; const ar = V().area; const cx = ar.x + (ar.wCm * ar.ppc) / 2;
+    if (drag.mode === "move") {
+      s.x = drag.ox + (p.x - drag.start.x); s.y = drag.oy + (p.y - drag.start.y);
+      const snap = Math.abs(s.x - cx) < 4; if (snap) s.x = cx;
+      renderStage(); $("#guideV")?.setAttribute("visibility", snap ? "visible" : "hidden");
+    } else if (drag.mode === "scale") {
+      const f = Math.max(0.05, Math.hypot(p.x - s.x, p.y - s.y) / drag.startDist);
+      if (s.type === "image") s.w = Math.max(ar.ppc * 0.8, drag.startW * f); else s.fs = Math.max(4, drag.startW * f);
+      renderStage();
+    } else if (drag.mode === "rot") {
+      let deg = drag.startRot + ((Math.atan2(p.y - s.y, p.x - s.x) - drag.startAng) * 180) / Math.PI;
+      deg = ((deg % 360) + 360) % 360;
+      for (const t of [0, 90, 180, 270, 360]) if (Math.abs(deg - t) < 4) deg = t % 360;
+      s.rot = deg; renderStage();
+    }
+    renderTools();
+  });
+  const endDrag = () => { if (drag) { drag = null; render(); } };
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  window.addEventListener("resize", () => renderStage());
+
+  stage.addEventListener("keydown", (e) => {
+    const list = els();
+    if (e.key === "Tab" && list.length && !e.shiftKey && !selected()) { /* lad tab gå videre */ }
+    const s = selected();
+    if (!s) { if (["Enter", " "].includes(e.key) && list.length) { e.preventDefault(); select(list[list.length - 1].id); } return; }
+    const step = e.shiftKey ? 10 : 1;
+    const map = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (map[e.key]) { e.preventDefault(); s.x += map[e.key][0]; s.y += map[e.key][1]; render(); }
+    else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); act("delete"); }
+    else if (e.key === "Escape") { select(null); }
+    else if (e.key === "+" || e.key === "-") { e.preventDefault(); const f = e.key === "+" ? 1.05 : 0.95; if (s.type === "image") s.w *= f; else s.fs *= f; render(); }
+    else if (e.key.toLowerCase() === "r") { e.preventDefault(); s.rot = (s.rot + (e.shiftKey ? -15 : 15) + 360) % 360; render(); }
+  });
+
+  ctlSize.addEventListener("input", () => {
+    const s = selected(); if (!s) return; const ppc = V().area.ppc; const target = parseFloat(ctlSize.value) * ppc;
+    const cur = size(s).w; if (s.type === "image") s.w = target; else s.fs = (s.fs * target) / cur;
+    renderStage(); renderTools();
+  });
+  ctlRot.addEventListener("input", () => { const s = selected(); if (!s) return; s.rot = (parseFloat(ctlRot.value) + 360) % 360; renderStage(); renderTools(); });
+
+  function act(a) {
+    const s = selected(); if (!s) return; const list = els(); const ar = V().area;
+    const cx = ar.x + (ar.wCm * ar.ppc) / 2, cy = ar.y + (ar.hCm * ar.ppc) / 2;
+    if (a === "center-h") s.x = cx;
+    if (a === "center") { s.x = cx; s.y = cy; }
+    if (a === "rot0") s.rot = 0;
+    if (a === "front") { list.splice(list.indexOf(s), 1); list.push(s); }
+    if (a === "dup") { const c = { ...s, id: uid(), x: s.x + 12, y: s.y + 12 }; list.push(c); state.selectedId = c.id; }
+    if (a === "delete") { list.splice(list.indexOf(s), 1); state.selectedId = null; stage.focus({ preventScroll: true }); }
+    render();
+  }
+  elTools.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b) act(b.dataset.act); });
+  layersEl.addEventListener("click", (e) => { const li = e.target.closest("[data-id]"); if (li) select(li.dataset.id); });
+  layersEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { const li = e.target.closest("[data-id]"); if (li) { e.preventDefault(); select(li.dataset.id); } } });
+
+  // Upload: klik og træk-og-slip
+  const dzEl = $("#dropzone"); const fileInput = $("#fileInput");
+  fileInput.addEventListener("change", () => { handleFile(fileInput.files[0]); fileInput.value = ""; });
+  ["dragenter", "dragover"].forEach((t) => dzEl.addEventListener(t, (e) => { e.preventDefault(); dzEl.classList.add("is-over"); }));
+  ["dragleave", "drop"].forEach((t) => dzEl.addEventListener(t, (e) => { e.preventDefault(); dzEl.classList.remove("is-over"); }));
+  dzEl.addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0]));
+  dzEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+  dzEl.tabIndex = 0;
+
+  document.getElementById("garmentOptions").addEventListener("change", (e) => {
+    if (e.target.name !== "garment") return;
+    // Behold motiverne, men skalér dem til det nye trykfelt
+    const old = G(); state.garment = e.target.value; const nw = G();
+    VIEWS.forEach((v) => {
+      const a = old.views[v.key].area, b = nw.views[v.key].area;
+      const ocx = a.x + (a.wCm * a.ppc) / 2, ncx = b.x + (b.wCm * b.ppc) / 2; const k = b.ppc / a.ppc;
+      state.elements[v.key].forEach((el) => {
+        el.x = ncx + (el.x - ocx) * k; el.y = b.y + (el.y - a.y) * k;
+        if (el.type === "image") el.w *= k; else el.fs *= k;
+      });
+    });
+    render();
+  });
+
+  /* ------------------------------------------------------------ skitser (PNG) */
+  function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+
+  async function renderSketch(vk, item) {
+    const S = 2, W = 500, H = 560, FOOT = 110;
+    const v = DATA.garments[item.garment].views[vk]; const ar = v.area; const col = DATA.colors.find((c) => c.id === item.color);
+    const c = document.createElement("canvas"); c.width = W * S; c.height = (H + FOOT) * S;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fbf8f3"; x.fillRect(0, 0, c.width, c.height);
+    const gsvg = `<svg xmlns="${SVGNS}" viewBox="0 0 ${W} ${H}" width="${W * S}" height="${H * S}">${garmentMarkup(item.garment, vk, col.hex)}</svg>`;
+    x.drawImage(await loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(gsvg)), 0, 0);
+    x.scale(S, S);
+    // trykfelt
+    x.save(); x.setLineDash([5, 5]); x.strokeStyle = "rgba(255,91,20,.8)"; x.lineWidth = 1; x.strokeRect(ar.x, ar.y, ar.wCm * ar.ppc, ar.hCm * ar.ppc); x.restore();
+    // motiver
+    for (const el of item.elements[vk]) {
+      const { w, h } = size(el);
+      x.save(); x.translate(el.x, el.y); x.rotate((el.rot * Math.PI) / 180);
+      if (el.type === "image") { x.drawImage(await loadImg(el.src), -w / 2, -h / 2, w, h); }
+      else { await loadFont(el.font); x.font = `${el.fs}px "${el.font}"`; x.fillStyle = el.color; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(el.text, 0, 0); }
+      x.restore();
+    }
+    // tekstfelt med mål
+    x.fillStyle = "#171411"; x.fillRect(0, H, W, FOOT);
+    x.fillStyle = "#ff5b14"; x.font = "700 15px 'Inter Variable', sans-serif"; x.textAlign = "left"; x.textBaseline = "alphabetic";
+    x.fillText(`${VIEWS.find((q) => q.key === vk).label.toUpperCase()} · ${DATA.garments[item.garment].label} · ${col.label}`, 14, H + 24);
+    x.fillStyle = "#fbf8f3"; x.font = "500 11.5px 'Inter Variable', sans-serif";
+    let ty = H + 44;
+    item.elements[vk].slice(0, 4).forEach((el, i) => {
+      const m = measures(el, vk); const name = el.type === "image" ? el.name : `"${el.text}"`;
+      const line = `${i + 1}. ${name.length > 26 ? name.slice(0, 25) + "…" : name}: ${fmtCm(m.wCm)}×${fmtCm(m.hCm)} cm, ${fmtCm(Math.max(0, m.fromRefCm))} cm under ${m.refLabel}${m.rot ? `, ${m.rot}°` : ""}`;
+      x.fillText(line, 14, ty); ty += 16;
+    });
+    return new Promise((res) => c.toBlob((b) => res({ blob: b, url: URL.createObjectURL(b) }), "image/png"));
+  }
+
+  /* ------------------------------------------------------------ kurv */
+  $("#addToCart").addEventListener("click", async () => {
+    const err = $("#cartError"); err.textContent = "";
+    if (!placementsCount()) { err.textContent = "Tilføj mindst ét logo eller én tekst først."; return; }
+    if (!totalQty()) { err.textContent = "Angiv antal i mindst én størrelse."; return; }
+    const outside = VIEWS.filter((v) => state.elements[v.key].some((e) => isOutside(e, v.key)));
+    if (outside.length) { err.textContent = `Motivet går uden for trykfeltet på: ${outside.map((v) => v.lower).join(", ")}.`; return; }
+    const btn = $("#addToCart"); btn.disabled = true; btn.innerHTML = '<span class="busy" aria-hidden="true"></span> Laver skitser …';
+    try {
+      const g = G(); const n = placementsCount();
+      const item = {
+        id: uid(), garment: state.garment, garmentLabel: g.label, basePrice: g.price, color: state.color, colorLabel: colorObj().label,
+        qty: { ...state.qty }, totalQty: totalQty(), elements: structuredClone(state.elements),
+        colorRequest: $("#colorRequest").value.trim(), productRequest: $("#productRequest").value.trim(),
+        placements: n, unitPrice: g.price + n * PRICE_PER_PLACEMENT,
+      };
+      item.lineTotal = item.unitPrice * item.totalQty;
+      item.sketches = [];
+      for (const v of VIEWS) if (item.elements[v.key].length) {
+        const sk = await renderSketch(v.key, item);
+        item.sketches.push({ view: v.key, label: v.label, ...sk, slug: { front: "forside", back: "bagside", sleeveL: "venstre-aerme", sleeveR: "hoejre-aerme" }[v.key] });
+      }
+      item.details = VIEWS.filter((v) => item.elements[v.key].length).map((v) => ({
+        view: v.label,
+        motifs: item.elements[v.key].map((el) => {
+          const m = measures(el, v.key);
+          return {
+            type: el.type === "image" ? "Logo" : "Tekst",
+            name: el.type === "image" ? el.name : el.text,
+            font: el.type === "text" ? el.font : undefined, color: el.type === "text" ? el.color : undefined,
+            widthCm: +m.wCm.toFixed(1), heightCm: +m.hCm.toFixed(1), rotation: m.rot,
+            placement: measureText(m), fileId: el.fileId,
+          };
+        }),
+      }));
+      cart.push(item);
+      renderCart(); renderSummary();
+      toast(`Lagt i kurven (${cart.length}). Designet er bevaret, hvis du vil bestille en anden farve.`);
+    } catch (e) {
+      console.error(e); err.textContent = "Skitserne kunne ikke laves. Prøv igen, eller kontakt os.";
+    } finally {
+      btn.disabled = false; btn.textContent = "Læg i kurven";
+    }
+  });
+
+  function itemFiles(item) {
+    const ids = new Set(); VIEWS.forEach((v) => item.elements[v.key].forEach((el) => el.fileId && ids.add(el.fileId)));
+    return [...ids].map((id) => ({ id, file: files.get(id) })).filter((f) => f.file);
+  }
+  function extrasHtml(it) {
+    const x = [];
+    if (it.colorRequest) x.push(`Ønsket anden farve: <strong>${esc(it.colorRequest)}</strong>`);
+    if (it.productRequest) x.push(`Ønsket andet produkt: <strong>${esc(it.productRequest)}</strong>`);
+    return x.length ? `<p class="extras">${x.join("<br>")}</p>` : "";
+  }
+  function sizesText(q) { return SIZES.filter((s) => q[s]).map((s) => `${s}: ${q[s]}`).join(", "); }
+
+  function renderCart() {
+    const list = $("#cartList");
+    $("#cartEmpty").hidden = cart.length > 0;
+    $("#cartTotal").hidden = cart.length === 0;
+    $("#cartCount").textContent = cart.reduce((a, i) => a + i.totalQty, 0);
+    $("#sendBtn").disabled = cart.length === 0;
+    list.innerHTML = cart.map((it, idx) => `<li class="cart-item">
+      <div class="cart-item__head">
+        <div><h3>${idx + 1}. ${esc(it.garmentLabel)} · ${esc(it.colorLabel)}</h3><p>${esc(sizesText(it.qty))} · ${it.placements} trykplacering${it.placements > 1 ? "er" : ""}</p>${extrasHtml(it)}</div>
+        <div class="cart-item__price">${fmtKr(it.lineTotal)}<small>${fmtKr(it.unitPrice)} pr. stk.</small></div>
+      </div>
+      <div class="sketches">${it.sketches.map((s) => `<figure><img src="${s.url}" alt="Skitse: ${esc(s.label)}"><figcaption>${esc(s.label)}</figcaption></figure>`).join("")}</div>
+      <div class="cart-item__details">${it.details.map((d) => `<strong>${esc(d.view)}</strong><ul>${d.motifs.map((m) => `<li>${esc(m.type)}: ${esc(m.name)} – ${esc(m.placement)}</li>`).join("")}</ul>`).join("")}</div>
+      <div><button class="tool-btn tool-btn--danger" type="button" data-remove="${it.id}">Fjern</button></div>
+    </li>`).join("");
+    $("#cartTotalValue").textContent = fmtKr(cart.reduce((a, i) => a + i.lineTotal, 0));
+  }
+  $("#cartList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-remove]"); if (!b) return;
+    const i = cart.findIndex((x) => x.id === b.dataset.remove); if (i > -1) { cart[i].sketches.forEach((s) => URL.revokeObjectURL(s.url)); cart.splice(i, 1); }
+    renderCart(); renderSummary();
+  });
+
+  window.addEventListener("beforeunload", (e) => { if (cart.length && !submitted) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ------------------------------------------------------------ forespørgsel */
+  const form = $("#inquiryForm");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const err = $("#formError"); err.textContent = "";
+    const f = Object.fromEntries(new FormData(form).entries());
+    if (!cart.length) { err.textContent = "Kurven er tom."; return; }
+    const cartQty = cart.reduce((a, i) => a + i.totalQty, 0);
+    if (cartQty < MIN_ORDER) { err.textContent = `Minimumsbestilling er ${MIN_ORDER} stk. Du har ${cartQty} stk. i kurven.`; return; }
+    if (!f.name?.trim()) { err.textContent = "Udfyld dit navn."; $("#f-name").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email || "")) { err.textContent = "Udfyld en gyldig e-mailadresse."; $("#f-email").focus(); return; }
+    if (!$("#f-terms").checked || !$("#f-privacy").checked) { err.textContent = "Du skal acceptere handelsbetingelserne og privatlivspolitikken."; return; }
+
+    // Saml filer (originaler deles mellem varer, hvis samme logo bruges flere gange)
+    const fd = new FormData();
+    const originals = new Map();
+    cart.forEach((it) => itemFiles(it).forEach(({ id, file }) => originals.set(id, file)));
+    const originalNames = new Map(); let n = 0;
+    originals.forEach((file, id) => { n++; originalNames.set(id, `original-${n}-${file.name.replace(/[^\w.\-æøåÆØÅ]+/g, "_")}`); });
+    let total = 0;
+    cart.forEach((it) => it.sketches.forEach((s) => { total += s.blob.size; }));
+    originals.forEach((file) => { total += file.size; });
+    if (total > MAX_TOTAL_MB * 1024 * 1024) { err.textContent = `Filerne fylder for meget (${(total / 1048576).toFixed(1)} MB, maks. ${MAX_TOTAL_MB} MB). Send de største filer direkte til os på mail.`; return; }
+
+    const payload = {
+      customer: { name: f.name.trim(), email: f.email.trim(), phone: f.phone || "", company: f.company || "", cvr: f.cvr || "",
+        address: f.address || "", zip: f.zip || "", city: f.city || "", deadline: f.deadline || "", message: f.message || "" },
+      items: cart.map((it, i) => ({
+        no: i + 1, garment: it.garmentLabel, color: it.colorLabel, colorRequest: it.colorRequest, productRequest: it.productRequest, sizes: sizesText(it.qty), totalQty: it.totalQty,
+        basePrice: it.basePrice, placements: it.placements, unitPrice: it.unitPrice, lineTotal: it.lineTotal,
+        details: it.details.map((d) => ({ ...d, motifs: d.motifs.map(({ fileId, ...m }) => ({ ...m, originalFile: fileId ? originalNames.get(fileId) : undefined })) })),
+        sketches: it.sketches.map((s) => `vare${i + 1}-${s.slug}.png`),
+      })),
+      total: cart.reduce((a, i) => a + i.lineTotal, 0), pricePerPlacement: PRICE_PER_PLACEMENT,
+      website: f.website || "", consent: true, createdAt: new Date().toISOString(),
+    };
+    fd.append("payload", JSON.stringify(payload));
+    cart.forEach((it, i) => it.sketches.forEach((s) => fd.append("sketches", s.blob, `vare${i + 1}-${s.slug}.png`)));
+    originals.forEach((file, id) => fd.append("originals", file, originalNames.get(id)));
+
+    const btn = $("#sendBtn"); btn.disabled = true; btn.innerHTML = '<span class="busy" aria-hidden="true"></span> Sender forespørgsel …';
+    let result;
+    try {
+      const res = await fetch(ENDPOINT, { method: "POST", body: fd });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.ok) result = json;
+      else if (res.status === 404 || res.status === 405 || !json) result = { ok: true, demo: true, ref: localRef() }; // ingen backend (fx lokal test)
+      else throw new Error(json?.error || "Forespørgslen kunne ikke sendes.");
+    } catch (e2) {
+      if (e2 instanceof TypeError) result = { ok: true, demo: true, ref: localRef() };
+      else { err.textContent = e2.message + ` Prøv igen, eller skriv til pelle@tryktoj.dk.`; btn.disabled = false; btn.textContent = "Send uforpligtende forespørgsel"; return; }
+    }
+    submitted = true;
+    showReceipt(result, payload);
+  });
+
+  function localRef() {
+    const d = new Date(); const p = (n) => String(n).padStart(2, "0");
+    return `TT-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  }
+
+  function showReceipt(res, payload) {
+    const c = payload.customer; const r = $("#receipt");
+    const date = new Date().toLocaleString("da-DK", { dateStyle: "long", timeStyle: "short" });
+    r.innerHTML = `<div class="wrap"><div class="receipt__card">
+      <div class="receipt__check" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <p class="eyebrow">Kvittering</p>
+      <h1 style="font-size:clamp(2rem,4.5vw,3.4rem)">Tak, ${esc(c.name.split(" ")[0])}! Vi har modtaget din forespørgsel.</h1>
+      ${res.demo ? `<p class="demo"><strong>Demo-tilstand:</strong> Der er ikke sendt nogen e-mail endnu, fordi e-mail-afsendelse ikke er sat op i denne prototype.</p>` : ""}
+      <p class="lead">${res.demo ? "I den rigtige version modtager du" : res.receiptSent === false ? "Vi kunne ikke sende kvitteringen til din e-mail, men forespørgslen er modtaget. Gem denne side som" : "Du har også modtaget"} en kopi af kvitteringen på <strong>${esc(c.email)}</strong>. Forespørgslen er uforpligtende – vi gennemgår dine filer og vender tilbage med et tilbud. Du skal ikke betale noget nu; vi sender selv fakturaen, når du har accepteret.</p>
+      <div class="receipt__meta">
+        <div>Referencenummer<strong>${esc(res.ref)}</strong></div>
+        <div>Sendt<strong>${esc(date)}</strong></div>
+        <div>Sendt til<strong>pelle@tryktoj.dk</strong></div>
+      </div>
+      <table>
+        <thead><tr><th>Vare</th><th>Antal</th><th>Pris</th></tr></thead>
+        <tbody>${payload.items.map((it) => `<tr><td><strong>${esc(it.garment)} · ${esc(it.color)}</strong><br><span class="muted">${esc(it.sizes)} · ${it.placements} trykplacering${it.placements > 1 ? "er" : ""} (${it.details.map((d) => esc(d.view)).join(", ")})${it.colorRequest ? `<br>Ønsket anden farve: ${esc(it.colorRequest)}` : ""}${it.productRequest ? `<br>Ønsket andet produkt: ${esc(it.productRequest)}` : ""}</span></td><td>${it.totalQty} stk.</td><td>${fmtKr(it.lineTotal)}</td></tr>`).join("")}</tbody>
+        <tfoot><tr><th colspan="2">Vejledende total inkl. moms</th><th>${fmtKr(payload.total)}</th></tr></tfoot>
+      </table>
+      <div class="sketches" style="margin-top:1.2rem">${cart.flatMap((it, i) => it.sketches.map((s) => `<figure><img src="${s.url}" alt="Skitse vare ${i + 1}: ${esc(s.label)}"><figcaption>Vare ${i + 1}: ${esc(s.label)}</figcaption></figure>`)).join("")}</div>
+      <p class="muted" style="margin-top:1.2rem;font-size:.9rem">Bemærk: Tøj med personligt tryk er ikke omfattet af fortrydelsesretten, når aftalen er indgået. Indtil du har accepteret vores tilbud, kan du frit ændre eller trække forespørgslen tilbage.</p>
+      <div class="receipt__actions"><button class="btn btn--ghost" type="button" data-print>Print kvittering</button><a class="btn btn--orange" href="bestil.html">Start en ny forespørgsel</a></div>
+    </div></div>`;
+    r.querySelector("[data-print]").addEventListener("click", () => window.print());
+    toastEl.classList.remove("is-on");
+    $("#designerApp").hidden = true; r.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    r.querySelector("h1").setAttribute("tabindex", "-1"); r.querySelector("h1").focus({ preventScroll: true });
+  }
+
+  /* ------------------------------------------------------------ start */
+  buildTabs(); buildSwatches(); buildTextControls(); buildSizes();
+  document.querySelector(`#g-${state.garment}`).checked = true;
+  FONTS.forEach((f) => loadFont(f.id));
+  Promise.all(FONTS.map((f) => fontCache.get(f.id))).then(render);
+  render(); renderCart();
+  $("#cartBtn").addEventListener("click", (e) => { e.preventDefault(); $("#kurv").scrollIntoView({ behavior: "smooth" }); });
+})();
+
+</script>
+</body>
+</html>
